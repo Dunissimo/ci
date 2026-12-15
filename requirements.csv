@@ -8,3 +8,6 @@ REQ-CD-01;Один image ID для staging и production;image-id и docker insp
 REQ-CD-02;Production только main после подтверждения;Ветка и input
 REQ-CD-03;Версия соответствует проверенному коммиту;/version
 REQ-CD-04;При отказе после обновления восстанавливается предыдущая версия;Опыт rollback
+REQ-API-01;После установки /health отвечает 200 и телом status=ok;NUnit ApiTests
+REQ-API-02;HTTP /api/delivery отдаёт fee и 400 с кодом amount-range;NUnit ApiTests
+REQ-API-03;Пустой и нечисловой amount дают 400 и блокируют production;Этап API в Jenkins

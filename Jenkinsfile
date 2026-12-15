@@ -35,12 +35,14 @@ pipeline {
             steps {
                 sh 'dotnet restore Web/Web.csproj --locked-mode'
                 sh 'dotnet restore Tests/Tests.csproj --locked-mode'
+                sh 'dotnet restore ApiTests/ApiTests.csproj --locked-mode'
             }
         }
         stage('Build') {
             steps {
                 sh 'dotnet build Web/Web.csproj -c Release --no-restore'
                 sh 'dotnet build Tests/Tests.csproj -c Release --no-restore'
+                sh 'dotnet build ApiTests/ApiTests.csproj -c Release --no-restore'
             }
         }
         stage('NUnit') {
@@ -63,6 +65,11 @@ pipeline {
             steps {
                 sh 'python3 scripts/deploy.py stage "$IMAGE_ID" "$REVISION"'
                 sh 'cp out/deployment.json out/staging.json'
+            }
+        }
+        stage('API') {
+            steps {
+                sh 'dotnet test ApiTests/ApiTests.csproj -c Release --no-build --no-restore --logger "trx;LogFileName=api.trx" --results-directory out/api-tests'
             }
         }
         stage('Approval') {
