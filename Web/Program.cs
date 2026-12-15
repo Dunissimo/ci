@@ -11,8 +11,14 @@ app.MapGet("/health", IResult () =>
 app.MapGet("/version", () => Results.File(
     Path.Combine(AppContext.BaseDirectory, "release.json"),
     "application/json"));
-app.MapGet("/api/delivery", IResult (int amount, bool pickup) =>
+app.MapGet("/api/delivery", IResult (HttpRequest request) =>
 {
+    var amountText = request.Query["amount"].ToString();
+    var pickupText = request.Query["pickup"].ToString();
+    if (!int.TryParse(amountText, out var amount))
+        return Results.BadRequest(new { error = "amount-invalid" });
+    if (!bool.TryParse(pickupText, out var pickup))
+        return Results.BadRequest(new { error = "pickup-invalid" });
     try
     {
         return Results.Ok(new
