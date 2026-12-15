@@ -3,7 +3,7 @@ using CiLab.Core;
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
-app.MapGet("/", () => "Учебный стенд CI/CD, выпуск B");
+app.MapGet("/", () => "Учебный стенд CI/CD, выпуск C");
 app.MapGet("/health", IResult () =>
     Environment.GetEnvironmentVariable("LAB_FAIL_READY") == "true"
         ? Results.StatusCode(503)
