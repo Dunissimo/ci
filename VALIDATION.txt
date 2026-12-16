@@ -1,0 +1,13 @@
+Автономная проверка с заменами Docker/HTTP, не интеграционный прогон.
+
+test_failed_update_restores_previous_and_raises (__main__.DeployValidation.test_failed_update_restores_previous_and_raises) ... ok
+test_first_deployment_success (__main__.DeployValidation.test_first_deployment_success) ... ok
+test_first_failure_has_no_rollback_target (__main__.DeployValidation.test_first_failure_has_no_rollback_target) ... ok
+test_manual_rollback (__main__.DeployValidation.test_manual_rollback) ... ok
+test_staging_does_not_touch_production (__main__.DeployValidation.test_staging_does_not_touch_production) ... ok
+test_success_keeps_previous (__main__.DeployValidation.test_success_keeps_previous) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK

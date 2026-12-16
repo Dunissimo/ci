@@ -1,0 +1,10 @@
+ID;Requirement;Check
+REQ-APP-01;Сумма от 0 до 100000 включительно;NUnit InvalidAmount_Throws
+REQ-APP-02;Самовывоз бесплатен;NUnit и smoke
+REQ-APP-03;Курьер от 10000 включительно бесплатен иначе 300;NUnit и smoke
+REQ-CI-01;Ошибка сборки или теста блокирует выпуск;Опыт отказа теста
+REQ-CI-02;Результаты тестов сохраняются при отказе;Архив TRX
+REQ-CD-01;Один image ID для staging и production;image-id и docker inspect
+REQ-CD-02;Production только main после подтверждения;Ветка и input
+REQ-CD-03;Версия соответствует проверенному коммиту;/version
+REQ-CD-04;При отказе после обновления восстанавливается предыдущая версия;Опыт rollback

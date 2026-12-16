@@ -1,0 +1,5 @@
+**
+!out/
+!out/publish/
+!out/publish/**
+!Dockerfile
